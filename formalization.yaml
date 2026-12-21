@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound on the Ambidextrous Moving Sofa Constant (C_41b <= 178/100)"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg proving 1 <= C_41b /\ C_41b <= 178 / 100 /\ C_41b < 2 * sqrt(2) - 1
+    for the ambidextrous moving sofa constant (teorth/optimizationproblems
+    constant 41b) over unrestricted continuous rigid motions through a
+    unit-width Z-shaped corridor, without assuming connectedness, compactness,
+    measurability, or monotone rotation. Preserves all ten definitions in
+    namespace C41b and C41b/MeasureTools.lean verbatim from G. Du's prior
+    Palomar-registered formalization PALOMAR-2026-12-19-000269 v1
+    (not-contacted upstream source) and tightens the certified upper bound by
+    approx. 0.048427 via a three-angle (45 deg, arcsin(104/185),
+    arcsin(153/185)) 5D relaxation, an elementary trapezoid-quadratic
+    horizontal-slab measure bound (TrapQuadMeasure), an analytic
+    disconnected-tail bound outside the compact 5D root box, and a pure-enum
+    GMP-Nat binary-split certificate verified by kernel reduction with zero
+    native_decide and standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+    - "math.CA"
+  msc2020:
+    - "52A40"
+    - "52A10"
+    - "28A75"
+
+sources:
+  - title: "Upper Bound on the Ambidextrous Moving Sofa Constant (C_41b <= 2*sqrt(2) - 1)"
+    authors:
+      - "G. Du"
+    id: "https://github.com/math-optimization-problems/c41b-ambidextrous-sofa/tree/91ce06d2a370809956263a954c2dfef7c3e738d5/upper-bound-lean"
+    type: "other"
+    location: "https://github.com/math-optimization-problems/c41b-ambidextrous-sofa/tree/91ce06d2a370809956263a954c2dfef7c3e738d5/upper-bound-lean"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior Palomar-registered formalization (PALOMAR-2026-12-19-000269 v1,
+      CC-BY-NC-SA-4.0) proving C_41b <= 2*sqrt(2) - 1. All ten definitions in
+      namespace C41b and C41b/MeasureTools.lean are reused verbatim, and
+      C41b/MotionReduction5D.lean extends C41b/MotionReduction.lean from one
+      angle (pi/4) to three angles (pi/4, arcsin(104/185), arcsin(153/185)).
+  - title: "A Certified Upper Bound C_41b <= 1.715 for the Ambidextrous Moving Sofa Constant"
+    authors:
+      - "Anders Houlberg"
+    id: "https://doi.org/10.5281/zenodo.25387144"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25387144"
+    relationship: "background"
+    author_endorsement: "participated"
+    note: >-
+      Author's earlier floating-point/C++ interval-arithmetic certificate
+      proving 1.715 under a 9D connected-sofa relaxation. The present work
+      provides an independent, 100% kernel-checked Lean 4.36.0 proof of
+      178/100 = 1.780 without any connectedness, compactness, or measurability
+      assumption, matching PALOMAR-2026-12-19-000269 v1 verbatim.
+  - title: "A certified upper bound C_41b <= 433/250 = 1.732 for the ambidextrous moving sofa constant"
+    authors:
+      - "W. Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/621a2b015a687491d4b30f5d428d61a380baf2cf/c41b-upper"
+    type: "other"
+    location: "https://github.com/willk30/optimization-certificates/tree/621a2b015a687491d4b30f5d428d61a380baf2cf/c41b-upper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrestricted-motion diagonal-slice reduction background."
+  - title: "Differential equations and exact solutions in the moving sofa problem"
+    authors:
+      - "Dan Romik"
+    id: "arXiv:1606.08111"
+    type: "paper"
+    location: "https://arxiv.org/abs/1606.08111"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces Romik's ambidextrous sofa construction of area approx. 1.64495521."
+  - title: "Optimality of Gerver's Sofa"
+    authors:
+      - "Jineon Baek"
+    id: "arXiv:2411.19826"
+    type: "paper"
+    location: "https://arxiv.org/abs/2411.19826"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Proves C_41a = A_Gerver."
+  - title: "Optimization Problems: Constant 41b (Ambidextrous moving sofa constant)"
+    authors:
+      - "Terence Tao"
+    id: "https://teorth.github.io/optimizationproblems/constants/41b.html"
+    type: "other"
+    location: "https://teorth.github.io/optimizationproblems/constants/41b.html"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Reference entry defining the ambidextrous moving sofa constant C_41b."
+
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c41b-ambidextrous-sofa/tree/91ce06d2a370809956263a954c2dfef7c3e738d5/upper-bound-lean"
+    relationship: "builds-on"
+    note: "PALOMAR-2026-12-19-000269 v1 (C_41b <= 2*sqrt(2) - 1); superseded in bound strength by C_41b <= 178/100 on identical definitions."
+  - id: "https://aliuyar.dev/math/ambidextrous-moving-sofa-1652/"
+    relationship: "independent"
+    note: "External Lean 4.34.0 formalization proving 413/250 = 1.652 for compact connected planar sets."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Human-directed Lean 4.36.0 proof engineering, C++ branch-and-bound
+        search with floating-point heuristics and exact-integer certificate
+        checking (gen_cert_41b.cpp), followed by strict Lean 4.36.0 kernel
+        verification (lake --wfail build, leanchecker --fresh replay,
+        leanexport, nanoda_bin, con-ron --verified, and local comparator
+        diagnostics).
+  notes: >-
+    Directed, reviewed, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen).
+    All proof terms are machine-checked by Lean 4.36.0 with zero sorry in
+    Solution, zero native_decide/ofReduceBool/unsafe/partial/extern, and only
+    the three standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves C41b.upper_bound (C_41b <= 178/100) and
+    C41b.c41b_ambidextrous_sofa_upper_bound (1 <= C_41b /\ C_41b <= 178/100 /\
+    C_41b < 2*sqrt(2)-1) in Lean 4.36.0 with Mathlib v4.36.0 over unrestricted
+    continuous rigid motions without connectedness, compactness, or
+    measurability hypotheses. The only sorry stubs are the two challenge
+    declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C41b.upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "C41b.c41b_ambidextrous_sofa_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All ten definitions in namespace C41b (rot2, rigidMotion, sqDist, EntryArm,
+    MidArm, ExitArm, ZCorridor, IsAmbidextrousSofa, area, C_41b) match
+    PALOMAR-2026-12-19-000269 v1 verbatim. As documented there, IsAmbidextrousSofa
+    omits IsConnected, IsCompact, and MeasurableSet, uses Lebesgue outer measure
+    (MeasureTheory.volume S).toReal, and models separated corners via M > 1 with
+    pairwise squared distance < ((M - 1) / 2)^2; omitting connectedness,
+    compactness, and measurability enlarges the admissible class within this
+    fixed corridor-separation model, so the upper bound immediately implies the
+    corresponding bound for compact connected measurable sofas satisfying the
+    same motion and separation conditions.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Release v1.0.0 (all 72/72 Lean files 100% byte-identical to clean-built RC1)
+    locally verified across Lean 4.36.0 (lake --wfail build, #print axioms,
+    leanchecker --fresh, leanexport + nanoda_bin, con-ron --verified, local
+    unsandboxed comparator diagnostic, Fidelity.lean, and positive/negative
+    controls), plus independent GNU GCC 15 60/60 byte-exact certificate parity
+    and blind exact-integer Python replay of all 48,288 leaves and 1,443,038
+    slabs; Palomar Linux x86_64 bwrap-sandboxed comparator and external review
+    run at registration.
+
+alignment:
+  namespace: "C41b"
+  statements:
+    - source: "Upper bound C_41b <= 178/100 for the ambidextrous moving sofa constant"
+      lean: "C41b.upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Combined lower and upper bounds 1 <= C_41b /\\ C_41b <= 178/100 /\\ C_41b < 2*sqrt(2) - 1"
+      lean: "C41b.c41b_ambidextrous_sofa_upper_bound"
+      module: "Solution"
+      status: "proved"
